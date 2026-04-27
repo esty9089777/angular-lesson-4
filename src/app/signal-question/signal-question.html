@@ -1,0 +1,9 @@
+<div class="card">
+  <h3>{{ question.describe }}</h3>
+
+  <ul>
+    <li *ngFor="let ans of question.answers; let i = index">
+      {{ i + 1 }}. {{ ans }}
+    </li>
+  </ul>
+</div>

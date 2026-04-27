@@ -1,0 +1,8 @@
+<h2>רשימת שאלות</h2>
+
+<button (click)="refresh()">רענן</button>
+<hr>
+<app-signal-question
+  *ngFor="let q of questions"
+  [question]="q">
+</app-signal-question>

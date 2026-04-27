@@ -1,0 +1,33 @@
+<h2>הוספת שאלה</h2>
+
+<div>
+  <input [(ngModel)]="describe" placeholder="שאלה" />
+</div>
+
+<div>
+  <input [(ngModel)]="answers[0]" placeholder="תשובה 1" />
+  <input [(ngModel)]="answers[1]" placeholder="תשובה 2" />
+  <input [(ngModel)]="answers[2]" placeholder="תשובה 3" />
+</div>
+
+<div>
+  <input type="number" [(ngModel)]="indexCorrectAnswer" placeholder="אינדקס תשובה נכונה" />
+</div>
+
+<button (click)="addQuestion()">הוסף</button><h2>הוספת שאלה</h2>
+
+<div>
+  <input [(ngModel)]="describe" placeholder="שאלה" />
+</div>
+
+<div>
+  <input [(ngModel)]="answers[0]" placeholder="תשובה 1" />
+  <input [(ngModel)]="answers[1]" placeholder="תשובה 2" />
+  <input [(ngModel)]="answers[2]" placeholder="תשובה 3" />
+</div>
+
+<div>
+  <input type="number" [(ngModel)]="indexCorrectAnswer" placeholder="אינדקס תשובה נכונה" />
+</div>
+
+<button (click)="addQuestion()">הוסף</button>
