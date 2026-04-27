@@ -1,8 +1,27 @@
-<h2>רשימת שאלות</h2>
+<div class="list-container" dir="rtl">
+  <div *ngIf="quizService.questions.length > 0; else loading">
+    
+    <mat-card *ngFor="let q of quizService.questions" class="q-card" style="margin-bottom: 20px;">
+      
+      <mat-card-header>
+        <mat-card-title>{{ q.describe }}</mat-card-title>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <mat-divider style="margin: 10px 0;"></mat-divider>
+        
+        <app-signal-question [question]="q"></app-signal-question>
+      </mat-card-content>
 
-<button (click)="refresh()">רענן</button>
-<hr>
-<app-signal-question
-  *ngFor="let q of questions"
-  [question]="q">
-</app-signal-question>
+    </mat-card>
+
+  </div>
+
+  <ng-template #loading>
+    <mat-card>
+      <mat-card-content>
+        <p>ממתין לנתונים מהשרת... ⏳</p>
+      </mat-card-content>
+    </mat-card>
+  </ng-template>
+</div>

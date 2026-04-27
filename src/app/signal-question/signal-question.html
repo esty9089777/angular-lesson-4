@@ -1,9 +1,11 @@
-<div class="card">
-  <h3>{{ question.describe }}</h3>
-
-  <ul>
-    <li *ngFor="let ans of question.answers; let i = index">
-      {{ i + 1 }}. {{ ans }}
-    </li>
-  </ul>
-</div>
+<li *ngFor="let ans of question.answers; let i = index" 
+    [style.background-color]="(i == question.correctAnswer) ? '#28a745' : 'transparent'"
+    [style.font-weight]="(i == question.correctAnswer) ? 'bold' : 'normal'"
+    style="margin-bottom: 8px; padding: 8px; border-radius: 4px; list-style: none;">
+  
+  {{ i + 1 }}. {{ ans }}
+  
+  <span *ngIf="i == question.correctAnswer" style="margin-right: 10px;">
+    (תשובה נכונה ✅)
+  </span>
+</li>

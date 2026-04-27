@@ -8,16 +8,26 @@ import { Observable } from 'rxjs';
 })
 export class QuizService {
 
-  private getUrl = 'https://adi-teacher-api.onrender.com/quizzes?user=esty9089777';
-  private postUrl = 'https://adi-teacher-api.onrender.com/quizzes';
+  private url = 'https://adi-teacher-api.onrender.com/quizzes?user=EstySegal';
 
-  constructor(private http: HttpClient) { }
+  private _questions: Question[] = [];
 
-  getAll(): Observable<Question[]> {
-    return this.http.get<Question[]>(this.getUrl);
+  public get questions(): Question[] {
+    return this._questions;
   }
 
-  add(item: Question): Observable<Question> {
-    return this.http.post<Question>(this.postUrl, item);
+  constructor(private http: HttpClient) { 
+    this.getAllFromServer();
+  }
+
+  private getAllFromServer(): void {
+    this.http.get<Question[]>(this.url).subscribe(data => this._questions = data);
+  }
+
+
+add(newQ: any) {
+    this.http.post<Question>(this.url, newQ).subscribe(res => {
+      this._questions.push(res);
+    });
   }
 }

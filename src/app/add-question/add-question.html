@@ -1,33 +1,24 @@
-<h2>הוספת שאלה</h2>
+<div class="add-form" dir="rtl">
+  <mat-form-field appearance="outline">
+    <mat-label>השאלה שלך</mat-label>
+    <input matInput [(ngModel)]="describe" placeholder="למשל: מהי בירת ישראל?">
+  </mat-form-field>
 
-<div>
-  <input [(ngModel)]="describe" placeholder="שאלה" />
+<div *ngFor="let ans of answers; let i = index; trackBy: trackByFn">
+  <mat-form-field appearance="fill">
+    <mat-label>תשובה {{i + 1}}</mat-label>
+    <input matInput [(ngModel)]="answers[i]" [name]="'answer' + i">
+  </mat-form-field>
 </div>
 
-<div>
-  <input [(ngModel)]="answers[0]" placeholder="תשובה 1" />
-  <input [(ngModel)]="answers[1]" placeholder="תשובה 2" />
-  <input [(ngModel)]="answers[2]" placeholder="תשובה 3" />
+  <mat-form-field appearance="fill">
+    <mat-label>אינדקס תשובה נכונה</mat-label>
+    <mat-select [(ngModel)]="indexCorrectAnswer">
+      <mat-option *ngFor="let ans of answers; let i = index" [value]="i">
+        תשובה {{i + 1}}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" (click)="addQuestion()">שמור שאלה</button>
 </div>
-
-<div>
-  <input type="number" [(ngModel)]="indexCorrectAnswer" placeholder="אינדקס תשובה נכונה" />
-</div>
-
-<button (click)="addQuestion()">הוסף</button><h2>הוספת שאלה</h2>
-
-<div>
-  <input [(ngModel)]="describe" placeholder="שאלה" />
-</div>
-
-<div>
-  <input [(ngModel)]="answers[0]" placeholder="תשובה 1" />
-  <input [(ngModel)]="answers[1]" placeholder="תשובה 2" />
-  <input [(ngModel)]="answers[2]" placeholder="תשובה 3" />
-</div>
-
-<div>
-  <input type="number" [(ngModel)]="indexCorrectAnswer" placeholder="אינדקס תשובה נכונה" />
-</div>
-
-<button (click)="addQuestion()">הוסף</button>
